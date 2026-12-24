@@ -65,6 +65,8 @@ export default function Navbar() {
           <div style={styles.overlay} onClick={closeMenu}></div>
           <div style={styles.drawer}>
             <Link to="/teams" style={{...styles.drawerLink, ...(isActive("/teams") ? styles.drawerLinkActive : {})}} onClick={closeMenu}>Teams</Link>
+                        <Link to="/live" style={{...styles.drawerLink, ...(isActive("/live") ? styles.drawerLinkActive : {})}} onClick={closeMenu}>Live Matches</Link>
+            <Link to="/schedule" style={{...styles.drawerLink, ...(isActive("/schedule") ? styles.drawerLinkActive : {})}} onClick={closeMenu}>Schedule</Link>
             {user && (
               <Link to="/dashboard" style={{...styles.drawerLink, ...(isActive("/dashboard") ? styles.drawerLinkActive : {})}} onClick={closeMenu}>Dashboard</Link>
             )}
