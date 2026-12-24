@@ -84,8 +84,8 @@ export default function Signup() {
 }
 
 const styles = {
-  page: { minHeight:"100vh", display:"flex" },
-  left: { flex:1, background:"#0f172a", padding:"60px 40px", display:"flex", flexDirection:"column", justifyContent:"center" },
+    page: { minHeight:"100vh", display:"flex", flexWrap:"wrap-reverse" },
+    left: { flex:"1 1 340px", background:"#0f172a", padding:"60px 40px", display:"flex", flexDirection:"column", justifyContent:"center" },
   leftTitle: { color:"white", fontSize:"32px", fontWeight:"700", marginBottom:"16px", lineHeight:"1.2" },
   leftSub: { color:"#94a3b8", fontSize:"15px", lineHeight:"1.7", marginBottom:"40px" },
   steps: { display:"flex", flexDirection:"column", gap:"20px" },
@@ -93,7 +93,7 @@ const styles = {
   stepNum: { background:"#f97316", color:"white", width:"32px", height:"32px", borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", fontSize:"12px", fontWeight:"700", flexShrink:"0" },
   stepTitle: { color:"white", fontSize:"14px", fontWeight:"600", margin:"0 0 2px" },
   stepSub: { color:"#94a3b8", fontSize:"13px", margin:"0" },
-  right: { flex:1, background:"#f8fafc", display:"flex", alignItems:"center", justifyContent:"center", padding:"40px 24px" },
+    right: { flex:"1 1 340px", background:"#f8fafc", display:"flex", alignItems:"center", justifyContent:"center", padding:"40px 24px" },
   card: { background:"white", borderRadius:"16px", padding:"40px", width:"100%", maxWidth:"400px", boxShadow:"0 4px 24px rgba(0,0,0,0.08)" },
   title: { color:"#0f172a", fontSize:"22px", fontWeight:"700", margin:"0 0 6px" },
   subtitle: { color:"#94a3b8", fontSize:"14px", margin:"0 0 28px" },
