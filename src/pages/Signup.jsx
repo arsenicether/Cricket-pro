@@ -19,12 +19,7 @@ export default function Signup() {
     setLoading(true);
     try {
       const result = await createUserWithEmailAndPassword(auth, email, password);
-      await setDoc(doc(db, "players", result.user.uid), {
-        name, email, phone,
-        uid: result.user.uid,
-        createdAt: new Date().toISOString(),
-        role: "player"
-      });
+
             await setDoc(doc(db, "playerPrivate", result.user.uid), {
         email, phone
       });
