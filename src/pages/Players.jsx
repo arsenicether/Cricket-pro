@@ -18,7 +18,7 @@ export default function Players() {
   useEffect(() => { fetchPlayers(); }, []);
 
   const fetchPlayers = async () => {
-    const snap = await getDocs(collection(db, "players"));
+    const snap = await getDocs(collection(db, "players")).catch(() => ({ docs: [] }));
     setPlayers(snap.docs.map(d => ({ id: d.id, ...d.data() })));
     setLoading(false);
   };

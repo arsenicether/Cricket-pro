@@ -25,6 +25,15 @@ export default function Signup() {
         createdAt: new Date().toISOString(),
         role: "player"
       });
+            await setDoc(doc(db, "playerPrivate", result.user.uid), {
+        email, phone
+      });
+      await setDoc(doc(db, "players", result.user.uid), {
+        name,
+        uid: result.user.uid,
+        createdAt: new Date().toISOString(),
+        role: "player"
+      });
       navigate("/dashboard");
     } catch (err) {
       setError(err.message.includes("email-already-in-use") ? "This email is already registered. Try logging in." : "Something went wrong. Please try again.");

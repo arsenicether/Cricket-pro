@@ -105,7 +105,7 @@ export default function LiveMatch() {
         teamsSnap.docs.forEach(d => { teamsMap[d.id] = { id: d.id, ...d.data() }; });
         setTeams(teamsMap);
 
-        const playersSnap = await getDocs(collection(db, "players"));
+        const playersSnap = await getDocs(collection(db, "players")).catch(() => ({ docs: [] }));
         setPlayers(playersSnap.docs.map(d => ({ id: d.id, ...d.data() })));
 
         const matchSnap = await getDocs(collection(db, "matches"));

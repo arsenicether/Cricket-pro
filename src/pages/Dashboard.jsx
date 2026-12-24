@@ -13,7 +13,8 @@ export default function Dashboard() {
     const fetchData = async () => {
       if (user) {
         const docSnap = await getDoc(doc(db, "players", user.uid));
-        if (docSnap.exists()) setProfile(docSnap.data());
+        const privateSnap = await getDoc(doc(db, "playerPrivate", user.uid));
+        if (docSnap.exists()) setProfile({ ...docSnap.data(), ...privateSnap.data() });
 
         const snap = await getDocs(collection(db, "tournaments"));
         const all = snap.docs.map(d => ({ id: d.id, ...d.data() }));

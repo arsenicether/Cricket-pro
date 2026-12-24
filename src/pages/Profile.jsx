@@ -16,7 +16,8 @@ export default function Profile() {
     const fetchProfile = async () => {
       if (user) {
         const snap = await getDoc(doc(db, "players", user.uid));
-        if (snap.exists()) setProfile(snap.data());
+        const privateSnap = await getDoc(doc(db, "playerPrivate", user.uid));
+        if (snap.exists()) setProfile({ ...snap.data(), ...privateSnap.data() });
       }
     };
     fetchProfile();

@@ -11,7 +11,7 @@ export default function Teams() {
   useEffect(() => {
     const fetchData = async () => {
       const teamsSnap = await getDocs(collection(db, "teams"));
-      const playersSnap = await getDocs(collection(db, "players"));
+      const playersSnap = await getDocs(collection(db, "players")).catch(() => ({ docs: [] }));
       setTeams(teamsSnap.docs.map(d => ({ id: d.id, ...d.data() })));
       setPlayers(playersSnap.docs.map(d => ({ id: d.id, ...d.data() })));
       setLoading(false);

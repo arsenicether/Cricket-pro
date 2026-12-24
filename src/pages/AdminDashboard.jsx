@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { db, auth } from "../firebase";
-import { collection, getDocs, addDoc, deleteDoc, doc, updateDoc, arrayRemove } from "firebase/firestore";
+import { collection, getDocs, addDoc, deleteDoc, doc, updateDoc, arrayRemove, writeBatch, deleteField } from "firebase/firestore";
 import { useAuthState } from "react-firebase-hooks/auth";
 import useIsAdmin from "../hooks/useIsAdmin";
 import { Navigate } from "react-router-dom";
@@ -34,9 +34,25 @@ export default function AdminDashboard() {
   const [expandedTeams, setExpandedTeams] = useState({});
 
   useEffect(() => { fetchPlayers(); fetchTournaments(); fetchTeams(); fetchAnnouncements(); fetchMatches(); fetchSeries(); fetchLeaderboard(); }, []);
-  const fetchPlayers = async () => {
+    const fetchPlayers = async () => {
     const snap = await getDocs(collection(db, "players"));
-    setPlayers(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+    const privateSnap = await getDocs(collection(db, "playerPrivate"));
+    const privateData = Object.fromEntries(privateSnap.docs.map(d => [d.id, d.data()]));
+
+    // Move any email/phone still in the public profile to the private place
+    for (const d of snap.docs) {
+      const { email, phone } = d.data();
+      if (email === undefined && phone === undefined) continue;
+      const batch = writeBatch(db);
+      batch.set(doc(db, "playerPrivate", d.id), {
+        ...(email !== undefined && { email }),
+        ...(phone !== undefined && { phone })
+      }, { merge: true });
+      batch.update(d.ref, { email: deleteField(), phone: deleteField() });
+      await batch.commit();
+    }
+
+    setPlayers(snap.docs.map(d => ({ id: d.id, ...d.data(), ...privateData[d.id] })));
   };
 
   const fetchTournaments = async () => {
@@ -139,6 +155,7 @@ export default function AdminDashboard() {
 
   const handleDeletePlayer = async (playerId) => {
     if (window.confirm("Permanently remove this player from the website?")) {
+      await deleteDoc(doc(db, "playerPrivate", playerId));
       await deleteDoc(doc(db, "players", playerId));
       fetchPlayers();
     }
